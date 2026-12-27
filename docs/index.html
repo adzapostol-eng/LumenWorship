@@ -156,7 +156,7 @@ footer .logo{font-size:16px;color:var(--tx)}
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><span class="dot"></span>LumenWorship</a>
-  <div class="links"><a href="#features">Features</a><a class="live" href="#download">Download</a><a class="live" href="#install">Install</a><a href="#specs">Requirements</a></div>
+  <div class="links"><a href="#features">Features</a><a class="live" href="#download">Download</a><a class="live" href="#install">Install</a><a href="#specs">Requirements</a><a href="#help" data-contact hidden>Help</a></div>
   <a class="btn sm live" href="#download">Download</a><a class="btn sm wait" href="#download">Coming soon</a>
 </div></nav>
 
@@ -290,9 +290,18 @@ footer .logo{font-size:16px;color:var(--tx)}
   </div>
 </div></section>
 
+<section id="help" data-contact hidden><div class="wrap">
+  <div class="eyebrow">Help</div>
+  <h2>Found a bug or something weird?</h2>
+  <p class="intro" style="margin-bottom:26px">Tell us and we'll look into it. Say what you did, what happened, and which version you have (LumenWorship menu, then About). A picture of the screen helps a lot. Questions and ideas are welcome too.</p>
+  <a class="btn big" data-mail href="#help">Email us</a>
+  <p style="color:var(--tx2);margin:18px 0 0;font-size:16px;overflow-wrap:anywhere">Or write to <a data-mail data-mailtext href="#help" style="color:var(--tx)"></a></p>
+</div></section>
+
 <footer><div class="wrap">
   <a class="logo" href="#top"><span class="dot"></span>LumenWorship</a>
   <span>Free presentation software for worship and events.</span>
+  <a href="#help" data-contact hidden style="color:var(--tx2)">Report a problem</a>
   <span class="live" style="margin-left:auto">Version <span class="v">v1</span></span>
 </div></footer>
 
@@ -377,6 +386,15 @@ fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
   })
   .catch(() => {});
 }
+
+// Contact address: the one line in contact.txt. Without it, the Help section and its links stay hidden.
+fetch('contact.txt', {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => {
+  t = t.trim();
+  if (!/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(t)) return;
+  document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + t + '?subject=LumenWorship%20problem'; if ('mailtext' in a.dataset) a.textContent = t; });
+  document.querySelectorAll('[data-contact]').forEach(x => { x.hidden = false; });
+  if (location.hash === '#help') document.getElementById('help').scrollIntoView();
+}).catch(() => {});
 
 // Copy the macOS Terminal command.
 document.getElementById('copyBtn').onclick = async e => {
