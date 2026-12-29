@@ -38,7 +38,8 @@ nav .links a{color:#fff;text-decoration:none;padding:10px 0}nav .links a:hover{t
 .hero h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02}
 .lead{font-size:clamp(18px,1.6vw,20px);margin:0 0 24px;color:#e4ecff}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.sub{font-size:16px;color:#e4ecff}.sub a{color:#fff}
-.film{border-radius:16px;overflow:hidden;background:#0c0d10;box-shadow:0 30px 70px -24px rgba(4,20,64,.55)}
+.film{position:relative;border-radius:16px;overflow:hidden;background:#0c0d10;box-shadow:0 30px 70px -24px rgba(4,20,64,.55)}
+.snd{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 16px;border:0;border-radius:99px;background:#fff;color:#0a1428;font-family:inherit;font-weight:700;font-size:17px;white-space:nowrap;cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.45)}.snd:hover{background:#e6eeff}.snd:focus-visible{outline:3px solid #7fa8ff;outline-offset:3px}.snd svg{width:26px;height:26px;fill:none;stroke:#0b45d9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.snd[hidden]{display:none}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .fcap{margin:16px 0 0;color:var(--tx2);font-size:16px}
 section{padding:clamp(64px,8vw,116px) 0}
@@ -85,7 +86,7 @@ table{width:100%;border-collapse:collapse}td{padding:13px 0;border-bottom:1px so
 kbd{display:inline-block;min-width:36px;text-align:center;padding:5px 11px;border:1px solid var(--line2);border-bottom-width:3px;border-radius:7px;background:#fff;font:700 15px Figtree,sans-serif}
 .soonb,.help{background:var(--blue);color:#fff}.soonb .intro,.help p{color:#e4ecff}.soonb .intro{margin:0}.help a:not(.btn){color:#fff}
 footer{background:var(--deep);color:#cbd8f7;padding:36px 0;font-size:16px}footer .wrap{display:flex;gap:14px 28px;align-items:center;flex-wrap:wrap}footer .logo{color:#fff}footer a:not(.logo){color:#fff}
-@media(max-width:900px){.top,.row,.row.flip,.dl,.steps,.two,.ws2{grid-template-columns:minmax(0,1fr)}.row.flip>div{order:0}.list{grid-template-columns:1fr 1fr}nav .links{display:none}nav .btn{margin-left:auto}nav .wrap{height:64px}.film{border-radius:10px}}
+@media(max-width:900px){.snd{right:10px;top:10px;min-height:44px;font-size:15px;padding:0 16px 0 12px}.top,.row,.row.flip,.dl,.steps,.two,.ws2{grid-template-columns:minmax(0,1fr)}.row.flip>div{order:0}.list{grid-template-columns:1fr 1fr}nav .links{display:none}nav .btn{margin-left:auto}nav .wrap{height:64px}.film{border-radius:10px}}
 @media(max-width:560px){.list,.pair{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .soon .live,body:not(.soon) .wait{display:none!important}
@@ -104,12 +105,12 @@ footer{background:var(--deep);color:#cbd8f7;padding:36px 0;font-size:16px}footer
     <h1>Put the words on the screen, right on time.</h1>
     <div>
       <p class="lead">LumenWorship runs songs, scripture, announcements and media for worship services and live events, on the projector and the stage screens. It’s free and works without internet.</p>
-      <div class="cta wait"><a class="btn big" href="#film">Watch the demo</a><span class="sub">Coming soon for Windows, macOS and Linux</span></div>
+      <div class="cta wait"><a class="btn big" href="#film" id="watch">Watch the demo</a><span class="sub">Coming soon for Windows, macOS and Linux</span></div>
       <div class="cta live"><a class="btn big" id="heroBtn" href="#download">Download LumenWorship <small id="heroSub"></small></a><div class="sub" id="heroAlt">For Windows, macOS and Linux · <a href="#download">All downloads</a></div></div>
     </div>
   </div>
-  <div class="film" id="film"><video id="demo" controls muted loop playsinline preload="metadata" poster="demo.jpg" width="1920" height="1080" aria-label="Demo of LumenWorship: song slides going live, backgrounds changing, a Bible verse shown, the stage screen, and the audio mixer. Captions on screen, no sound."><source src="demo.mp4" type="video/mp4"><img src="demo.jpg" alt="LumenWorship with a song open"></video></div>
-  <p class="fcap">A 43-second look at LumenWorship. Captions on screen, no sound.</p>
+  <div class="film" id="film"><video id="demo" controls muted loop playsinline preload="metadata" poster="demo.jpg" width="1920" height="1080" aria-label="Demo of LumenWorship with a spoken guide: songs, editing, themes, videos, Bible verses, Listen, announcements, messages, the stage screen, audio, OBS Studio, Zoom, live streams and the phone remote."><source src="demo.mp4" type="video/mp4"><img src="demo.jpg" alt="LumenWorship with a song open"></video><button class="snd" id="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Play with sound</button></div>
+  <p class="fcap">All of LumenWorship in under two minutes, with a spoken guide.</p>
 </div></header>
 
 <section id="features"><div class="wrap">
@@ -261,6 +262,12 @@ footer{background:var(--deep);color:#cbd8f7;padding:36px 0;font-size:16px}footer
     if (e.isIntersecting && !stopped && v.paused) { v._auto = true; v.play().catch(() => {}); }
     else if (!e.isIntersecting && !v.paused) { mine = true; v.pause(); }
   }, { threshold: .35 }); see.observe(v); }
+  // Browsers only let a video start by itself without sound, so sound begins with a click.
+  const b = document.getElementById('snd'), loud = () => { v.muted = false; v.volume = v.volume || 1; v.loop = false; v.currentTime = 0; b.hidden = true; v.play().catch(() => { b.hidden = false; }); };
+  b.onclick = () => { loud(); v.focus({ preventScroll: true }); };
+  document.getElementById('watch').addEventListener('click', loud);
+  v.addEventListener('volumechange', () => { b.hidden = !v.muted; if (!v.muted) v.loop = false; });
+  v.addEventListener('ended', () => { stopped = true; b.lastChild.textContent = 'Play again'; b.hidden = false; });
 }
 
 // Downloads are hosted on GitHub Releases. The page shows the newest release:
